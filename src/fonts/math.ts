@@ -22,12 +22,13 @@ import mjxTexSsb from './mjx-tex-ssb.woff2';
 import mjxTexSsi from './mjx-tex-ssi.woff2';
 import mjxTexV from './mjx-tex-v.woff2';
 import mjxTexZero from './mjx-tex-zero.woff2';
+import type { PaperFont } from './text';
 
 /**
- * TrueType copies of the math fonts in Obsidian's MathJax, as data URLs keyed by `font-family`.
- * The PDF export swaps them in, because Obsidian's own copies would become Type 3 fonts.
+ * TrueType copies of the math fonts in Obsidian's MathJax, under the same names, so they replace Obsidian's copies.
+ * Windows draws those too bold on a screen with few pixels, and in a PDF they would become Type 3 fonts.
  */
-export const mathFonts: Readonly<Record<string, string>> = {
+export const mathFonts: readonly PaperFont[] = Object.entries({
   'MJX-MHC-M': mjxMhcM,
   'MJX-MHC-N': mjxMhcN,
   'MJX-TEX-B': mjxTexB,
@@ -52,4 +53,4 @@ export const mathFonts: Readonly<Record<string, string>> = {
   'MJX-TEX-SSI': mjxTexSsi,
   'MJX-TEX-V': mjxTexV,
   'MJX-TEX-ZERO': mjxTexZero,
-};
+}).map(([family, url]) => ({ family, url, weight: '400', style: 'normal' }));

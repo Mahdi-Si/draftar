@@ -15,7 +15,7 @@ function paperNotes(): Promise<string[]> {
   });
 }
 
-/** The LP font families that a window has loaded. */
+/** The LP font families that a window has loaded, and one math font that no test note uses, so only Draftar loads it. */
 async function loadedFonts(popout = false): Promise<string[]> {
   return await browser.executeObsidian(async ({ app, obsidian }, popout) => {
     const leaf = app.workspace.getLeaf(popout ? 'window' : 'tab');
@@ -23,7 +23,7 @@ async function loadedFonts(popout = false): Promise<string[]> {
     const { doc } = (leaf.view as InstanceType<typeof obsidian.MarkdownView>).containerEl;
     await sleep(100);
     await doc.fonts.ready;
-    const loaded = [...doc.fonts].filter(({ family, status }) => family.includes('LP ') && status === 'loaded');
+    const loaded = [...doc.fonts].filter(({ family, status }) => /LP |MJX-TEX-FB/.test(family) && status === 'loaded');
     leaf.detach();
     return [...new Set(loaded.map(({ family }) => family.replaceAll('"', '')))].sort();
   }, popout);
@@ -297,10 +297,10 @@ describe('sheet', () => {
       const leaf = app.workspace.getLeaf(false);
       return leaf
         .openFile(app.vault.getFileByPath('normal.md')!)
-        .then(() => [...activeDocument.fonts].filter(({ family }) => family.includes('LP ')).length);
+        .then(() => [...activeDocument.fonts].filter(({ family, status }) => /LP |MJX-TEX-FB/.test(family) && status === 'loaded').length);
     });
     expect(before).toBe(0);
-    const families = ['LP Roman', 'LP Roman Caps', 'LP Termes', 'LP Termes Caps'];
+    const families = ['LP Roman', 'LP Roman Caps', 'LP Termes', 'LP Termes Caps', 'MJX-TEX-FB'];
     expect(await loadedFonts()).toEqual(families);
     expect(await loadedFonts(true)).toEqual(families);
   });

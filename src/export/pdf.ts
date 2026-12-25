@@ -133,10 +133,9 @@ async function createHtml(app: App, { pages, css, pixelRatio }: Layout, title: s
   policy.content = POLICY;
   page.head.prepend(charset, policy);
 
-  const mathFaces = Object.entries(mathFonts).map(([family, url]) => ({ family, url, weight: '400', style: 'normal' }));
   const style = page.createElement('style');
   style.textContent = [
-    ...[...textFonts, ...mathFaces].map(
+    ...[...textFonts, ...mathFonts].map(
       ({ family, url, weight, style }) =>
         `@font-face { font-family: '${family}'; font-weight: ${weight}; font-style: ${style}; src: url(${url}); }`,
     ),

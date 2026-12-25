@@ -112,7 +112,7 @@ async function createHtml(app: App, figures: FigureHost, file: TFile, text: stri
 
   const faces = [
     ...textFonts.filter(({ family }) => Object.values<string>({ ...look }).some((value) => value.includes(`'${family}'`))),
-    ...Object.entries(mathFonts).map(([family, url]) => ({ family, url, weight: '400', style: 'normal' })),
+    ...mathFonts,
   ];
   // MathJax has a rule for each letter that it has drawn since Obsidian started, and none before the first formula.
   const math = mathCss()

@@ -234,6 +234,7 @@ The title of each chapter has a link to its main note below it. If the link name
 ## Known limits
 
 - The plugin works only on a computer, not on a phone.
+- When a paper is open, formulas in your other notes look a little lighter too, because the window has one set of math fonts.
 - The text in the editor is not justified, because the words would move while you type. Reading view and the pages are justified.
 - Four figures move at the same time. The others show a still picture.
 - Hyphens at the ends of lines work in English, Spanish, French, Italian, and Portuguese.

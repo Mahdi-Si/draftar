@@ -1,3 +1,4 @@
+import { mathFonts } from './math';
 import romanRegular from './lproman-regular.woff2';
 import romanItalic from './lproman-italic.woff2';
 import romanBold from './lproman-bold.woff2';
@@ -40,11 +41,11 @@ export const textFonts: readonly PaperFont[] = [
 
 const facesOf = new WeakMap<Document, FontFace[]>();
 
-/** Adds the text fonts to one window's document. Returns null when that was done before. */
+/** Adds the text and math fonts to one window's document. Returns null when that was done before. */
 export function loadFonts(doc: Document): Promise<unknown> | null {
   const view = doc.defaultView;
   if (view === null || facesOf.has(doc)) return null;
-  const faces = textFonts.map(({ family, url, weight, style }) => {
+  const faces = [...textFonts, ...mathFonts].map(({ family, url, weight, style }) => {
     const face = new view.FontFace(family, `url(${url})`, { weight, style });
     doc.fonts.add(face);
     return face;
