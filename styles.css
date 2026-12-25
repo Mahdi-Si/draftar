@@ -1,0 +1,693 @@
+/* Every rule in this file needs .draftar, so other notes keep their look. */
+
+/* The sheet: a page on a desk. Source mode keeps its stock look on purpose. */
+.draftar > :is(.markdown-source-view.is-live-preview, .markdown-reading-view) {
+  --line-height-normal: 1.45;
+  --bold-weight: 700;
+  --h1-font: var(--lp-section-font), var(--font-text);
+  --h2-font: var(--h1-font);
+  --h3-font: inherit;
+  --h4-font: inherit;
+  --h5-font: inherit;
+  --h6-font: inherit;
+  --h1-size: var(--lp-section-size);
+  --h2-size: var(--lp-section-size);
+  --h3-size: var(--lp-subsection-size);
+  --h4-size: 1em;
+  --h5-size: 1em;
+  --h6-size: 1em;
+  --h1-weight: var(--lp-section-weight);
+  --h2-weight: var(--lp-section-weight);
+  --h3-weight: var(--lp-subsection-weight);
+  --h4-weight: var(--lp-subsection-weight);
+  --h5-weight: 400;
+  --h6-weight: 400;
+  --h1-style: normal;
+  --h2-style: normal;
+  --h3-style: var(--lp-subsection-style);
+  --h4-style: var(--lp-subsection-style);
+  --h5-style: italic;
+  --h6-style: italic;
+  --list-marker-color: var(--text-normal);
+  --sheet-margin: clamp(var(--size-4-6), 9%, 96px);
+}
+
+.draftar > .markdown-source-view.is-live-preview > .cm-editor > .cm-scroller,
+.draftar > .markdown-reading-view > .markdown-preview-view {
+  background-color: var(--background-secondary);
+}
+
+.draftar > .markdown-source-view.is-live-preview > .cm-editor > .cm-scroller > .cm-sizer,
+.draftar > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer {
+  padding: var(--sheet-margin);
+  background-color: var(--background-primary);
+  box-shadow: var(--shadow-s);
+  /* The user's own font follows, for scripts that the font of the paper does not cover. */
+  font-family: var(--lp-font), var(--font-text);
+}
+
+/* The readable width limits the text, so the margins of the sheet come on top of it. */
+.draftar > .markdown-source-view.is-live-preview.is-readable-line-width > .cm-editor > .cm-scroller > .cm-sizer,
+.draftar > .markdown-reading-view > .markdown-preview-view.is-readable-line-width > .markdown-preview-sizer {
+  max-width: calc(var(--file-line-width) + 2 * var(--sheet-margin));
+}
+
+/* The title block shows the title and the properties. */
+.draftar > :is(.is-live-preview, .markdown-reading-view) .inline-title,
+.draftar > .markdown-reading-view .metadata-container {
+  display: none;
+}
+
+/* A hidden element cannot take the focus, and Obsidian moves the focus here to edit the properties. */
+.draftar > .is-live-preview .metadata-container:not(:focus-within, .lp-held, .mod-error, :has(.has-active-menu)) {
+  position: absolute;
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.draftar .lp-title-block {
+  padding-bottom: 1.6em;
+  text-align: var(--lp-title-align);
+}
+
+.draftar .is-live-preview .lp-title-block {
+  cursor: pointer;
+}
+
+.draftar .lp-title {
+  font-size: var(--lp-title-size);
+  font-weight: var(--lp-title-weight);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.draftar .lp-authors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: var(--lp-title-align);
+  gap: 0.2em 2em;
+  margin-top: 0.9em;
+  font-size: 1.1em;
+}
+
+.draftar .lp-keywords {
+  margin: 0.8em 0 0;
+}
+
+.draftar .lp-part {
+  margin-top: 0.8em;
+  font-size: 0.9em;
+}
+
+.draftar .lp-label {
+  font-weight: 700;
+}
+
+/* Numbers. In the editor they are not text, so the cursor and a copy never meet them. */
+.draftar .HyperMD-header[data-lp-number]::before {
+  content: attr(data-lp-number);
+  margin-inline-end: 0.75em;
+}
+
+/* The fold arrow takes its place from the line, so that it stays in front of the number. */
+.draftar .HyperMD-header[data-lp-number] {
+  position: relative;
+}
+
+.draftar .is-live-preview :is(.HyperMD-header-1, .HyperMD-header-2),
+.draftar > .markdown-reading-view :is(h1, h2) {
+  border-bottom: var(--lp-section-rule);
+  text-align: var(--lp-section-align);
+}
+
+.draftar .is-live-preview .HyperMD-header[data-lp-number] .cm-fold-indicator {
+  position: static;
+}
+
+.draftar .is-live-preview .HyperMD-header[data-lp-number] .cm-fold-indicator .collapse-indicator {
+  top: auto;
+  bottom: 0;
+  height: auto;
+  inset-inline-end: 100%;
+}
+
+.draftar :is(h1, h2, h3, h4, h5, h6) > .lp-number {
+  margin-inline-end: 0.5em;
+}
+
+.draftar .is-live-preview .math-block[data-lp-number]::after {
+  content: attr(data-lp-number);
+  position: absolute;
+  inset-inline-end: 0;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.draftar .is-live-preview .math-block[data-lp-number] {
+  position: relative;
+  padding-inline: 2.5em;
+}
+
+.draftar .lp-equation {
+  display: flex;
+  align-items: center;
+}
+
+.draftar .lp-equation > .math-block {
+  flex: 1;
+  min-width: 0;
+  /* As wide as the number, so that the equation stays in the middle of the line. */
+  padding-inline-start: 2.5em;
+}
+
+.draftar .lp-equation > .lp-number {
+  flex: 0 0 2.5em;
+  font-style: normal;
+  text-align: end;
+}
+
+/* The line of a block ID, and the blank lines above it, while the cursor is elsewhere. */
+.draftar .is-live-preview .cm-line.lp-hidden {
+  height: 0;
+  padding-block: 0;
+  overflow: hidden;
+  font-size: 0;
+  line-height: 0;
+  visibility: hidden;
+}
+
+/* Figures and captions */
+.draftar .lp-caption {
+  display: block;
+  font-size: var(--lp-caption-size);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.draftar .lp-table-caption {
+  font-family: var(--lp-table-caption-font), var(--font-text);
+}
+
+.draftar .lp-caption .lp-label {
+  font-weight: var(--lp-label-weight);
+}
+
+.draftar .lp-table-caption .lp-label {
+  display: var(--lp-table-label-display);
+}
+
+.draftar .is-live-preview .lp-table-caption.cm-line .lp-label {
+  margin-inline-end: 0.3em;
+}
+
+.draftar .is-live-preview .lp-caption:not(.cm-line) {
+  padding-block: 0.5em;
+  white-space: normal;
+}
+
+.draftar .lp-figure img {
+  display: block;
+  margin-inline: auto;
+}
+
+.draftar .lp-figure,
+.draftar .lp-figure-line:has(> :is(.image-embed, .lp-figure)) {
+  text-align: center;
+}
+
+/* A block in a line would get an empty line above and below, where a click selects the source of the picture. */
+.draftar .lp-figure-line > .lp-figure {
+  display: inline-block;
+  width: 100%;
+  vertical-align: top;
+}
+
+.draftar .lp-figure > .lp-caption {
+  margin-top: 0.7em;
+}
+
+/* Many drawings are black on nothing. */
+.theme-dark .draftar > :is(.markdown-reading-view, .is-live-preview) img:not(.cm-widgetBuffer) {
+  padding: var(--size-4-2);
+  background-color: white;
+}
+
+/* Tables have three horizontal rules, as in a journal. */
+.draftar > :is(.markdown-reading-view, .markdown-source-view.is-live-preview) table {
+  --table-border-width: 0;
+  --table-column-first-border-width: 0;
+  --table-column-last-border-width: 0;
+  --table-header-border-width: 0;
+  --table-margin: auto; /* For the Minimal theme. */
+  --table-row-alt-background: transparent;
+  --table-header-background: transparent;
+  margin-inline: auto;
+  border-block: 1.5px solid currentcolor;
+}
+
+.draftar > :is(.markdown-reading-view, .markdown-source-view.is-live-preview) table thead {
+  border-bottom: 1px solid currentcolor;
+}
+
+.draftar .cm-table-widget .table-wrapper {
+  margin-inline: auto;
+}
+
+/* Theorems: the callout becomes a paragraph that starts with its label. */
+.draftar .callout:is(.lp-theorem, [data-callout='abstract']) {
+  --callout-content-indent: 0;
+  margin-block: 1em;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  mix-blend-mode: normal;
+}
+
+.draftar .callout:is(.lp-theorem, [data-callout='abstract']) .callout-icon {
+  display: none;
+}
+
+.draftar .callout:is(.lp-theorem, [data-callout='abstract']) :is(.callout-title, .callout-content) {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.draftar .lp-theorem :is(.callout-title, .callout-title-inner, .callout-content:not([style*='none']), .callout-content > p:first-child) {
+  display: inline;
+}
+
+/* With `pretty`, the browser can stretch the last line of an inline paragraph before a block. */
+.draftar .lp-theorem {
+  text-wrap: wrap;
+}
+
+.draftar .lp-theorem .callout-title-inner {
+  margin-inline-end: 0.4em;
+  color: inherit;
+  font-weight: 400;
+}
+
+.draftar .lp-theorem .callout-title-inner > :last-child::after {
+  content: '.';
+}
+
+.draftar .lp-theorem .lp-name::before {
+  content: '(';
+}
+
+.draftar .lp-theorem .callout-title-inner > .lp-name::after {
+  content: ').';
+}
+
+.draftar .lp-theorem:is([data-callout='theorem'], [data-callout='lemma'], [data-callout='proposition'], [data-callout='corollary']) .callout-content {
+  font-style: italic;
+}
+
+.draftar .lp-theorem[data-callout='proof'] .callout-title-inner,
+.draftar .lp-theorem[data-callout='proof'] .lp-label {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.draftar .lp-theorem[data-callout='proof'] .lp-name::before {
+  content: none;
+}
+
+.draftar .lp-theorem[data-callout='proof'] .callout-title-inner > .lp-name::after {
+  content: '.';
+}
+
+.draftar .lp-qed {
+  float: inline-end;
+  width: 0.6em;
+  height: 0.6em;
+  margin-top: 0.45em;
+  border: 1px solid currentcolor;
+}
+
+/* Abstract */
+.draftar .callout[data-callout='abstract'] {
+  margin-block: 0 1.6em;
+  padding-inline: 8%;
+  font-size: 0.92em;
+}
+
+.draftar .callout[data-callout='abstract'] .callout-title {
+  justify-content: var(--lp-title-align);
+}
+
+.draftar .callout[data-callout='abstract'] .callout-title-inner {
+  color: inherit;
+  font-weight: 700;
+}
+
+/* The blank lines around a callout already make its space in the editor. */
+.draftar .is-live-preview .cm-callout > .markdown-rendered > .callout:is(.lp-theorem, [data-callout='abstract']) {
+  margin-block: 0;
+}
+
+/* Text for one medium only. The editor marks both kinds, and shows both. */
+.draftar > .markdown-reading-view .callout[data-callout='only-print'],
+.draftar > .markdown-reading-view .callout[data-callout='only-screen'] > .callout-title {
+  display: none;
+}
+
+.draftar > .markdown-reading-view .callout[data-callout='only-screen'] {
+  --callout-content-indent: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.draftar > .markdown-reading-view .callout[data-callout='only-screen'] > .callout-content {
+  padding: 0;
+}
+
+.draftar .is-live-preview .callout:is([data-callout='only-print'], [data-callout='only-screen']) {
+  --callout-content-indent: 0;
+  --callout-color: var(--text-muted);
+  margin-block: 0;
+  padding-block: 0;
+  border: 0;
+  border-inline-start: 2px dashed currentcolor;
+  border-radius: 0;
+  background: none;
+  mix-blend-mode: normal;
+}
+
+.draftar .is-live-preview .callout[data-callout='only-print'] {
+  --callout-icon: lucide-printer;
+}
+
+.draftar .is-live-preview .callout[data-callout='only-screen'] {
+  --callout-icon: lucide-monitor;
+}
+
+/* Footnotes in the editor: the number covers the name. */
+.draftar .lp-footnote {
+  font-size: 0;
+}
+
+.draftar .lp-footnote::after {
+  content: var(--lp-footnote);
+  font-size: calc(var(--font-text-size) * 0.75);
+}
+
+/* The Minimal theme has a color of its own for these. */
+.draftar .is-live-preview .cm-formatting-list-ol .list-number {
+  color: var(--text-normal);
+}
+
+/* Links */
+.draftar > :is(.markdown-reading-view, .is-live-preview) {
+  --link-decoration: none;
+}
+
+.draftar .lp-reference {
+  white-space: nowrap;
+}
+
+.draftar :is(.markdown-reading-view, .is-live-preview) .lp-broken {
+  --link-color: var(--text-error);
+  color: var(--text-error);
+  text-decoration: underline wavy var(--text-error);
+}
+
+/* Reading view: final typography. The editor stays left-aligned, so that no word moves while the author types. */
+.draftar > .markdown-reading-view .markdown-preview-sizer {
+  text-align: justify;
+  text-wrap: pretty;
+}
+
+/* MathJax has a space at each place where a formula can break, but only on one side of an operator. */
+.draftar > .markdown-reading-view mjx-container {
+  text-justify: none;
+}
+
+.draftar > .markdown-reading-view :is(h3, h4, h5, h6, table) {
+  text-align: start;
+}
+
+.draftar > .markdown-reading-view .markdown-preview-sizer > div > :is(h1, h2, h3, h4, h5, h6) {
+  margin-block: 1.5em 0.6em;
+}
+
+/* ---- Live figures ---- */
+
+.draftar-figure figure {
+  margin: 0;
+  padding-block: var(--size-4-2);
+}
+
+.draftar-figure-picture {
+  position: relative;
+  height: var(--figure-height);
+}
+
+.draftar-figure-picture canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* A widget cannot draw outside its own process view, which fills this box. */
+.draftar-figure-box {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  contain: strict;
+}
+
+.draftar-figure-box:empty {
+  display: none;
+}
+
+.draftar-figure-box webview {
+  width: 100%;
+  height: 100%;
+}
+
+.draftar-figure-prompt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  overflow: auto;
+  border: 1px dashed var(--background-modifier-border-hover);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  text-align: center;
+}
+
+.draftar-run .draftar-run-values {
+  max-height: 20vh;
+}
+
+.draftar-run pre {
+  max-height: 50vh;
+  margin-block: var(--size-4-2);
+  padding: var(--size-4-2);
+  overflow: auto;
+  border: 1px solid var(--background-modifier-border);
+  font-size: var(--font-ui-smaller);
+  /* A long line must not hide code on its right. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.draftar-export input[type='text'] {
+  width: 20em;
+}
+
+.draftar-export ul {
+  max-height: 40vh;
+  overflow: auto;
+  user-select: text;
+}
+
+.draftar-export-message {
+  color: var(--text-error);
+}
+
+.draftar-figure-controls {
+  color: var(--text-muted);
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.draftar-figure-bar,
+.draftar-figure-param {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  min-height: 34px;
+}
+
+.draftar-figure-controls input[type='range'] {
+  flex: 1;
+  min-width: 60px;
+}
+
+.draftar-figure-controls output {
+  min-width: 6ch;
+  text-align: right;
+}
+
+.draftar-figure-still {
+  margin-inline-start: auto;
+}
+
+.draftar-figure-error {
+  color: var(--text-error);
+  font-size: var(--font-ui-small);
+  white-space: pre-wrap;
+}
+
+.draftar-figure figcaption {
+  font-size: var(--lp-caption-size);
+  text-align: center;
+}
+
+.draftar-figure-label {
+  font-weight: var(--lp-label-weight);
+}
+
+.draftar-export {
+  display: grid;
+  gap: var(--size-4-2);
+}
+
+.draftar-export progress {
+  width: 100%;
+}
+
+/* ---- Citations ---- */
+
+.draftar .lp-cite {
+  color: inherit;
+  text-decoration: none;
+}
+
+.draftar .lp-cite:hover {
+  color: var(--text-accent);
+}
+
+.draftar .lp-references {
+  /* The editor keeps every space of its text. */
+  white-space: normal;
+  text-align: start;
+}
+
+.draftar .is-live-preview .lp-references {
+  cursor: auto;
+  user-select: text;
+}
+
+.draftar .lp-references > :is(h1, h2, h3, h4, h5, h6) {
+  margin-block: 1.5em 0.6em;
+}
+
+.draftar .lp-references > :is(h1, h2) {
+  border-bottom: var(--lp-section-rule);
+  text-align: var(--lp-section-align);
+}
+
+.draftar .lp-entry {
+  margin-block: 0.3em;
+  padding-inline-start: 2.2em;
+  font-size: 0.9em;
+  text-indent: -2.2em;
+}
+
+.draftar .lp-entry-number {
+  display: inline-block;
+  min-width: 1.87em; /* The space after the number fills the indent. */
+  text-indent: 0;
+}
+
+.draftar .lp-entry .external-link {
+  padding: 0;
+  background-image: none;
+  overflow-wrap: anywhere;
+}
+
+/* The card is outside the note, at the end of the window. */
+.draftar-card {
+  max-width: 28em;
+  padding: var(--size-4-2) var(--size-4-3);
+  font-size: var(--font-ui-small);
+  overflow-wrap: anywhere;
+}
+
+/* ---- The pages pane ---- */
+
+.draftar-pages.view-content {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.draftar-pages > .pane-empty:empty {
+  display: none;
+}
+
+.draftar-pages-warnings {
+  max-height: 30%;
+  padding: var(--size-4-2) var(--size-4-4);
+  overflow: auto;
+  border-bottom: 1px solid var(--divider-color);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.draftar-pages-warnings > button {
+  height: auto;
+  justify-content: start;
+  text-align: start;
+  white-space: normal;
+}
+
+/* The page shows the caption. */
+.draftar-pages-figure figcaption {
+  display: none;
+}
+
+.draftar-pages-figure > .draftar-figure > figure {
+  padding-block: 0;
+}
+
+/* A column is narrower than the text of a note. */
+.draftar-pages-figure .draftar-figure-bar {
+  flex-wrap: wrap;
+}
+
+.draftar-pages-figure {
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+}
+
+/* The scroll bar keeps its place, so that it does not change the size of the pages. */
+.draftar-pages-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: var(--size-4-4);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  background: var(--background-secondary);
+  /* An edit must not make the browser lay out the pane again. */
+  contain: strict;
+  user-select: text;
+}

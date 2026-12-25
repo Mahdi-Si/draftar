@@ -1,0 +1,7 @@
+node_modules/
+main.js
+.obsidian-cache/
+test/output/
+.vault-path
+private/
+.claude/

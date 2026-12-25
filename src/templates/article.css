@@ -1,0 +1,9 @@
+/* A one-column article. */
+.lp-text :is(h1, h2, h3, h4, h5, h6) { margin: 16pt 0 6pt; }
+.lp-text :is(figure, .lp-table) { margin: 14pt 0; }
+
+/* Every page has its number at the bottom. */
+.lp-page:not(.lp-first) .lp-page-header { display: none; }
+.lp-page:not(.lp-first) .lp-page-footer { display: block; }
+:is(.lp-page-header, .lp-page-footer) { font-size: 10pt; }
+.lp-page-footer { padding-bottom: 40pt; }

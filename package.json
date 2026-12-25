@@ -1,0 +1,50 @@
+{
+  "name": "draftar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Makes a Markdown note look and behave like a typeset journal paper.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "check": "run-p check:*",
+    "check:types": "tsc",
+    "check:lint": "eslint . --max-warnings 0",
+    "check:test": "node --test --test-skip-pattern=\"in under\" \"test/*.test.ts\"",
+    "e2e": "npm run build && wdio run wdio.conf.mts",
+    "budget:scan": "node --test --test-name-pattern=\"in under\" test/scan.test.ts",
+    "budget": "npm run budget:scan && npm run build && wdio run wdio.budget.conf.mts",
+    "deploy": "npm run build && node tools/deploy.mjs"
+  },
+  "dependencies": {
+    "@pagedjs/fragmentainers": "0.0.19",
+    "@retorquere/bibtex-parser": "16.0.1",
+    "acorn": "8.19.2",
+    "gifenc": "1.0.3",
+    "hyphen": "1.14.1",
+    "tex-linebreak": "0.9.0"
+  },
+  "devDependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.43.13",
+    "@types/mocha": "10.0.10",
+    "@types/node": "26.6.12",
+    "@wdio/cli": "10.2.0",
+    "@wdio/globals": "10.2.0",
+    "@wdio/local-runner": "10.2.0",
+    "@wdio/mocha-framework": "10.2.0",
+    "esbuild": "0.28.2",
+    "eslint": "9.39.5",
+    "eslint-plugin-obsidianmd": "0.6.0",
+    "mocha": "12.0.3",
+    "npm-run-all2": "9.1.0",
+    "obsidian": "1.16.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "wdio-obsidian-reporter": "3.5.0",
+    "wdio-obsidian-service": "3.5.0",
+    "webdriverio": "10.2.0",
+    "yaml": "2.9.1"
+  }
+}

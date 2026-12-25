@@ -1,0 +1,102 @@
+/* The boxes of a page. A template sets the sizes and the text. */
+
+/* Holds the pages that the composer measures, out of sight. */
+:host(.lp-page-host) {
+  position: fixed;
+  left: -99999px;
+  contain: layout style paint;
+}
+
+/* A block that the composer has not measured yet, and one that stands for the blocks on finished pages. */
+:is([data-later], .lp-before) { display: none !important; }
+
+.lp-page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  color: black;
+  background: white;
+  break-after: page;
+}
+
+.lp-text {
+  /* The same letter widths on every screen and in print, so that lines break at the same place. */
+  text-rendering: geometricPrecision;
+  /* A word that is wider than a line gets no hyphens when it is very long. */
+  overflow-wrap: break-word;
+}
+
+.lp-page-header,
+.lp-page-footer {
+  position: absolute;
+  inset-inline: 0;
+}
+
+.lp-page-header { top: 0; }
+.lp-page-footer { bottom: 0; }
+
+.lp-page-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.lp-page-cell {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* The browser paints positioned boxes last, and the text of a PDF follows the order of painting. So
+   all parts of a page are positioned, as the header and the columns must be. */
+.lp-page-top,
+.lp-column-top { position: relative; }
+
+.lp-page-column {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flow-root;
+  contain: size layout style;
+}
+
+/* The composer reads the space for the line above the notes from the padding. */
+.lp-notes {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+}
+
+/* A paragraph that breaks at the chosen places only. The browser makes the spaces of its lines wider. */
+.lp-lines { white-space: nowrap; }
+:is(.lp-lines .lp-free, .lp-break) { white-space: normal; }
+.lp-lines mjx-container[jax] mjx-break:not(.lp-break) { white-space: nowrap; }
+:is(.lp-lines .lp-lines, .lp-free, .lp-last, .lp-lines mjx-container) { word-spacing: normal; }
+
+/* The hyphen at the end of a line is not a part of the word, so a copy must not have it. */
+.lp-hyphen { user-select: none; }
+
+/* An opening bracket and its formula */
+.lp-nobreak { white-space: nowrap; }
+
+/* The composer takes this class from a table that would be too small without breaks in its cells. */
+.lp-whole-lines { width: max-content; }
+
+/* All lines have the same height, also with raised text, another font or a small formula. The engine
+   counts on that when it splits a paragraph. */
+.lp-text :is(sup, sub, strong, b, em, i, code) { line-height: 0; }
+.lp-text mjx-container:not([display]) :is(mjx-math:not([breakable]), mjx-math[breakable] > *) { margin-block: -0.15em; }
+
+/* The padding does not move anything, but it makes the box as high as the line: the engine finds the
+   lines by the boxes that overlap. */
+.lp-text sup { padding-bottom: 0.6em; }
+.lp-text sub { padding-top: 0.6em; }
+
+/* The text of a PDF follows the order of painting. The browser paints positioned and clipped boxes
+   last, so all formulas would come after the text of their column. */
+.lp-text mjx-container { position: static; }
+.lp-text mjx-c { clip-path: none; }
+.lp-text :is(mjx-help, mjx-speech) { display: none; }

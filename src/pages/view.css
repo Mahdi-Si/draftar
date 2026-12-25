@@ -1,0 +1,34 @@
+/* The pages in the pane. Only these rules and those of the template reach them. */
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* The size on the screen. The page inside keeps its own size, so that no line breaks at another place. */
+.lp-frame {
+  flex: none;
+  width: calc(var(--lp-page-width) * var(--lp-scale));
+  height: calc(var(--lp-page-height) * var(--lp-scale));
+  overflow: clip;
+  /* The browser skips the layout and the paint of pages out of sight. */
+  content-visibility: auto;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 30%);
+}
+
+/* A live figure lies over its still, so that no text moves. Its controls cover what is below. */
+img[data-still] { cursor: pointer; }
+figure:has(> slot) { position: relative; }
+
+slot {
+  display: block;
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+}
+
+.lp-frame > .lp-page {
+  transform: scale(var(--lp-scale));
+  transform-origin: 0 0;
+}

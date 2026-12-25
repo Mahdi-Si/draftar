@@ -1,0 +1,17 @@
+The WOFF2 files in this folder are changed copies of the fonts below. tools/fonts.py converted
+their outlines from CFF to TrueType. Glyph widths, kerning and ligatures are unchanged.
+
+lproman-*, lpromancaps-*
+  From Latin Modern Roman 10 and Latin Modern Roman Caps 10, by B. Jackowski and J. M. Nowacki.
+  Licence: GUST Font License (LICENSE-GUST.txt). The fonts are renamed, as the licence asks.
+  Originals: https://www.gust.org.pl/projects/e-foundry/latin-modern
+
+lptermes-*, lptermescaps-*
+  From TeX Gyre Termes, by B. Jackowski and J. M. Nowacki, with Vietnamese glyphs by Han The Thanh.
+  Licence: GUST Font License (LICENSE-GUST.txt). The fonts are renamed, as the licence asks.
+  Originals: https://www.gust.org.pl/projects/e-foundry/tex-gyre/termes
+
+mjx-tex-*, mjx-mhc-*
+  From @mathjax/mathjax-tex-font 4.1.3 and @mathjax/mathjax-mhchem-font-extension 4.1.3.
+  Licence: Apache License 2.0 (LICENSE-Apache-2.0.txt).
+  Originals: https://github.com/mathjax/MathJax-fonts

@@ -1,0 +1,14 @@
+/* Notes for a lecture: large text, with space instead of an indent between the paragraphs. */
+.lp-text p {
+  margin: 0 0 8pt;
+  text-indent: 0;
+}
+
+.lp-text :is(figcaption, .lp-caption, th, td) p { margin: 0; }
+.lp-text :is(h1, h2, h3, h4, h5, h6) { margin: 20pt 0 8pt; }
+.lp-text :is(h1, h2) { padding-bottom: 3pt; }
+.lp-text :is(figure, .lp-table, .callout) { margin: 14pt 0; }
+.lp-text .callout[data-callout='abstract'] { margin-inline: 0; }
+:is(.lp-page-header, .lp-page-footer) { font-size: 10pt; line-height: 13pt; }
+.lp-page-header { padding-top: 42pt; }
+.lp-page-footer { padding-bottom: 40pt; }

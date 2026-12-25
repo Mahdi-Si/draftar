@@ -1,0 +1,57 @@
+/* An IEEE-like conference page, with the sizes of the IEEE class for LaTeX. */
+.lp-text :is(figcaption, .lp-caption, table, .lp-entry),
+.lp-notes { line-height: 9pt; }
+.lp-text figcaption { text-align: justify; }
+
+/* A float needs the same room in the text, where it is measured, as at the top or the bottom of its column. A
+   padding does not collapse with the margins of the text. */
+.lp-text > :is(figure, .lp-table)[data-float] { margin: 0; padding-bottom: 12pt; }
+.lp-text > .lp-bottom[data-float] { padding: 12pt 0 0; }
+
+/* The publisher adds the page numbers. */
+:is(.lp-page-header, .lp-page-footer) { display: none !important; }
+
+.lp-title { margin-top: -1.7pt; }
+.lp-authors { margin: 17pt 0 29pt; }
+
+.lp-text :is(h1, h2, h3, h4, h5, h6) { margin: 6.75pt 0 3.15pt; }
+
+.lp-text :is(h4, h5, h6) {
+  margin: 0;
+  text-indent: 1em;
+}
+
+.lp-text :is(.math-block, .lp-equation) { margin: 6.75pt 0; }
+.lp-text :is(ul, ol) { margin: 2pt 0; }
+
+@counter-style lp-parenthesis {
+  system: extends decimal;
+  suffix: ')\2002';
+}
+
+.lp-text ol {
+  padding-left: 2.42em;
+  list-style-type: lp-parenthesis;
+}
+
+.lp-text :is(th, td) { padding-block: 0.1em; }
+
+/* The abstract is a bold paragraph that starts with its name. */
+.lp-text .callout[data-callout='abstract'] {
+  margin: 0 0 9.75pt;
+  font-weight: bold;
+  line-height: 10pt;
+  text-indent: 1em;
+}
+
+.lp-text .callout[data-callout='abstract'] :is(.callout-title, .callout-title-inner, .callout-content, .callout-content > p:first-child) { display: inline; }
+.lp-text .callout[data-callout='abstract'] .callout-title-inner { font-style: italic; }
+.lp-text .callout[data-callout='abstract'] .callout-title-inner::after { content: '\2014'; }
+
+.lp-text .lp-keywords .lp-label { display: none; }
+.lp-keywords::before { content: 'Index Terms\2014'; font-style: italic; }
+
+.lp-text .callout .lp-keywords {
+  margin: 0;
+  text-indent: 1em;
+}

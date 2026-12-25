@@ -1,0 +1,301 @@
+/* The pages of every template. The settings of a template come before this file, and its own styles after it. */
+.lp-text {
+  font-kerning: normal;
+  text-align: justify;
+  orphans: 2;
+  widows: 2;
+}
+
+.lp-text p {
+  margin: 0;
+  text-indent: 1em;
+}
+
+.lp-text :is(li, blockquote, figcaption, .callout, .lp-note, .lp-caption) p { text-indent: 0; }
+
+/* No space above the first block of the text. The engine does the same at the top of later columns. */
+.lp-text > :first-child { margin-top: 0; }
+
+/* Headings */
+.lp-text :is(h1, h2, h3, h4, h5, h6) {
+  margin: 12pt 0 4pt;
+  font: inherit;
+  text-align: left;
+  break-after: avoid;
+  break-inside: avoid;
+}
+
+.lp-text :is(h1, h2) {
+  border-bottom: var(--lp-section-rule);
+  font-family: var(--lp-section-font);
+  font-size: var(--lp-section-size);
+  font-weight: var(--lp-section-weight);
+  line-height: 1.2;
+  text-align: var(--lp-section-align);
+}
+
+.lp-text :is(h3, h4, h5, h6) {
+  font-style: var(--lp-subsection-style);
+  font-weight: var(--lp-subsection-weight);
+}
+
+.lp-text h3 {
+  font-size: var(--lp-subsection-size);
+  line-height: 1.2;
+}
+
+/* Page numbers. The first page has its number at the bottom, and the others at the top. */
+.lp-page-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 2em;
+  padding: 30pt var(--lp-page-side) 0;
+  font: 8pt/10pt var(--lp-font), serif;
+}
+
+.lp-running-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lp-page-footer {
+  padding-bottom: 26pt;
+  font: 8pt/10pt var(--lp-font), serif;
+  text-align: center;
+}
+
+.lp-page.lp-first .lp-page-header,
+.lp-page:not(.lp-first) .lp-page-footer { display: none; }
+
+/* Kerning would make the width of a number depend on its digits. */
+.lp-text a[data-page-of] { font-kerning: none; }
+
+/* MathJax puts a space on one side of an operator only, and justified text would stretch it. */
+.lp-text mjx-container { text-justify: none; }
+
+/* The title block */
+.lp-title {
+  margin: 12pt 0 0;
+  font-size: var(--lp-title-size);
+  font-weight: var(--lp-title-weight);
+  line-height: 1.1667;
+  text-align: var(--lp-title-align);
+}
+
+.lp-title:last-child { margin-bottom: 24pt; }
+
+.lp-authors {
+  margin: 10pt 0 24pt;
+  font-size: 1.1em;
+  text-align: var(--lp-title-align);
+}
+
+.lp-author:not(:first-child) { margin-left: 2em; }
+
+/* A heading in the first line of its paragraph */
+.lp-text .lp-run-in { text-indent: 1em; }
+.lp-text .lp-run-in > * { display: inline; }
+
+/* Text that goes on after an equation */
+.lp-text .lp-continued { text-indent: 0; }
+
+/* Lists, quotes and code */
+.lp-text :is(ul, ol) {
+  margin: 4pt 0;
+  padding: 0 0 0 2em;
+}
+
+.lp-text blockquote { margin: 6pt 1.5em; }
+
+.lp-text pre {
+  margin: 6pt 0;
+  font-size: 0.8em;
+  line-height: 1.25;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.lp-text hr {
+  margin: 12pt 0;
+  border: 0;
+  border-top: 0.5pt solid;
+}
+
+.lp-text .callout { margin: 6pt 0; }
+.lp-text .callout-title { font-weight: bold; break-after: avoid; }
+
+.lp-text .callout[data-callout='only-screen'],
+.lp-text .callout[data-callout='only-print'] > .callout-title { display: none; }
+
+.lp-text .callout[data-callout='abstract'] {
+  margin: 0 2em 12pt;
+  font-size: 0.9em;
+  line-height: 1.2;
+}
+
+.lp-text .callout[data-callout='abstract'] .callout-title {
+  margin-bottom: 4pt;
+  text-align: var(--lp-title-align);
+}
+
+.lp-text .lp-keywords { margin-top: 4pt; }
+.lp-text :is(.lp-keywords, .lp-theorem) .lp-label { font-weight: bold; }
+
+/* A theorem is a paragraph that starts with its label. */
+.lp-text .lp-theorem :is(.callout-title, .callout-title-inner, .callout-content, .callout-content > p:first-child) { display: inline; }
+
+.lp-text .lp-theorem .callout-title-inner {
+  margin-right: 0.4em;
+  font-weight: normal;
+}
+
+.lp-text .lp-theorem .callout-title-inner > :last-child::after { content: '.'; }
+.lp-text .lp-theorem .lp-name::before { content: '('; }
+.lp-text .lp-theorem .callout-title-inner > .lp-name::after { content: ').'; }
+.lp-text .lp-theorem:is([data-callout='theorem'], [data-callout='lemma'], [data-callout='proposition'], [data-callout='corollary']) .callout-content { font-style: italic; }
+
+.lp-text .lp-theorem[data-callout='proof'] :is(.callout-title-inner, .lp-label) {
+  font-style: italic;
+  font-weight: normal;
+}
+
+.lp-text .lp-theorem[data-callout='proof'] .lp-name::before { content: none; }
+.lp-text .lp-theorem[data-callout='proof'] .callout-title-inner > .lp-name::after { content: '.'; }
+
+.lp-text .lp-qed {
+  float: right;
+  width: 0.6em;
+  height: 0.6em;
+  margin-top: 0.3em;
+  border: 0.5pt solid;
+}
+
+/* Math */
+.lp-text mjx-container[display] {
+  margin: 0;
+  padding: 0;
+}
+
+.lp-text :is(.math-block, .lp-equation) {
+  display: block;
+  margin: 6pt 0;
+  break-inside: avoid;
+}
+
+/* The equation stands in the middle of the column, or further to the left when the number needs the room. */
+.lp-text .lp-equation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
+  align-items: center;
+}
+
+.lp-text .lp-equation > .math-block {
+  grid-column: 2;
+  margin: 0;
+}
+
+.lp-text .lp-equation > .lp-number {
+  padding-left: 1em;
+  font-style: normal;
+  text-align: right;
+}
+
+/* The composer adds this class when the number has no room beside the equation. */
+.lp-text .lp-equation.lp-below { grid-template-columns: minmax(0, 1fr); }
+.lp-text .lp-equation.lp-below > .math-block { grid-column: 1; }
+
+/* Figures and tables */
+.lp-text figure {
+  margin: 10pt 0;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.lp-text figure img {
+  display: block;
+  max-width: 100%;
+  max-height: 7in;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.lp-text figcaption {
+  margin-top: 5pt;
+  font-size: var(--lp-caption-size);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.lp-text :is(figcaption, .lp-caption) .lp-label { font-weight: var(--lp-label-weight); }
+
+.lp-text .lp-table { margin: 10pt 0; }
+
+/* Floats at the top of a page or a column */
+:is(.lp-page-top, .lp-column-top) > :is(figure, .lp-table) { margin: 0 0 12pt; }
+
+.lp-text .lp-caption {
+  margin-bottom: 4pt;
+  font-family: var(--lp-table-caption-font);
+  font-size: var(--lp-caption-size);
+  line-height: 1.2;
+  text-align: center;
+  break-after: avoid;
+}
+
+.lp-text .lp-caption .lp-label { display: var(--lp-table-label-display); }
+
+.lp-text table {
+  margin: 0 auto;
+  border-collapse: collapse;
+  border-bottom: 0.8pt solid;
+  font-size: var(--lp-caption-size);
+  line-height: 1.2;
+}
+
+/* On the header, because a long table repeats it in each column. */
+.lp-text thead {
+  border-top: 0.8pt solid;
+  border-bottom: 0.5pt solid;
+}
+
+/* In em, so that the composer can shrink a wide table. */
+.lp-text :is(th, td) { padding: 0.25em 0.75em; text-align: center; }
+
+.lp-text :is(sup, sub) { font-size: 70%; }
+
+/* The reference list. The number stands in the margin of its entry. */
+.lp-text .lp-entry {
+  padding-inline-start: 2.2em;
+  text-indent: -2.2em;
+  font-size: calc(var(--lp-text-size) * 0.8);
+  line-height: 1.2;
+}
+
+.lp-entry-number {
+  display: inline-block;
+  min-width: 1.87em;
+  text-indent: 0;
+}
+
+/* An address has no spaces, so on a line of its own it would leave wide gaps in the line above. */
+.lp-entry a { word-break: break-all; }
+
+/* Footnotes */
+.lp-text a { color: inherit; text-decoration: none; }
+
+.lp-notes {
+  padding-top: 10pt;
+  font-size: calc(var(--lp-text-size) * 0.8);
+  line-height: 1.2;
+}
+
+.lp-page-column .lp-notes::before {
+  content: '';
+  position: absolute;
+  top: 6pt;
+  width: 40%;
+  border-top: 0.4pt solid;
+}

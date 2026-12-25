@@ -1,0 +1,187 @@
+/* The look of Reading view, for a file without Obsidian. It comes after the styles that all templates share. */
+:root {
+  color-scheme: light dark;
+  --text: #222;
+  --muted: #6b6b6b;
+  --accent: #6343d6;
+  --problem: #c4183c;
+  --line: #d4d4d4;
+  --sheet: #fff;
+  --desk: #f2f2f2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #dadada;
+    --muted: #a6a6a6;
+    --accent: #a898f5;
+    --problem: #ff6b81;
+    --line: #444;
+    --sheet: #1e1e1e;
+    --desk: #161616;
+  }
+
+  /* Many drawings are black on nothing. */
+  .lp-text :is(img, figure img) {
+    max-width: calc(100% - 16px);
+    padding: 8px;
+    background: white;
+  }
+
+  /* The place of a live figure has a fixed size, with its controls below. */
+  .lp-text .draftar-figure-picture > img {
+    box-sizing: border-box;
+    max-width: none;
+  }
+}
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--desk);
+}
+
+.lp-text {
+  --lp-text-size: 16px;
+  --margin: clamp(20px, 9%, 96px);
+  box-sizing: border-box;
+  max-width: 892px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 72px var(--margin);
+  background: var(--sheet);
+  font: var(--lp-text-size)/1.45 var(--lp-font), serif;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+.lp-text p,
+.lp-text :is(ul, ol, blockquote, pre) { margin: 1em 0; }
+.lp-text :is(p, .lp-title) { text-indent: 0; }
+.lp-text :is(li, .lp-note) > p { margin: 0.3em 0; }
+.lp-text .callout-content > :first-child { margin-top: 0; }
+.lp-text .callout-content > :last-child { margin-bottom: 0; }
+.lp-text blockquote { padding-inline-start: 1em; border-inline-start: 2px solid var(--line); }
+.lp-text pre { padding: 0.8em 1em; border: 1px solid var(--line); }
+.lp-text .callout { margin: 1em 0; }
+
+.lp-text :is(h1, h2, h3, h4, h5, h6) { margin: 1.5em 0 0.6em; }
+
+.lp-title-block { padding-bottom: 1.6em; }
+.lp-title { margin: 0; line-height: 1.25; text-wrap: balance; }
+.lp-title:last-child { margin: 0; }
+.lp-authors { margin: 0.9em 0 0; }
+
+.lp-text :is(figure, .lp-table) { margin: 1.6em 0; }
+.lp-text .lp-table { overflow-x: auto; }
+.lp-text :is(figcaption, .lp-caption) { line-height: 1.4; text-wrap: balance; }
+
+.lp-text .math-block {
+  overflow: auto hidden;
+  padding-block: 0.2em;
+}
+
+.lp-text :is(mjx-help, mjx-speech) { display: none; }
+.lp-text :is(sup, sub) { line-height: 0; }
+
+.lp-text a[href] { color: var(--accent); }
+.lp-text a:is(.lp-cite, .lp-reference, .lp-entry a) { color: inherit; }
+.lp-text a[href]:hover { text-decoration: underline; }
+:target { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.lp-text .lp-notes {
+  margin-top: 2em;
+  padding-top: 0.6em;
+  border-top: 1px solid var(--line);
+}
+
+.lp-notes, .lp-text .lp-entry { font-size: 0.9em; line-height: 1.4; }
+.lp-text .lp-entry { margin: 0.3em 0; }
+
+/* The figures. The names are those of the plugin, because the controls are the same program. */
+.draftar-figure-picture {
+  position: relative;
+  height: var(--figure-height);
+}
+
+.draftar-figure-picture > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* A frame is transparent only while its element has the same scheme as the page inside. */
+.draftar-figure-box iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  color-scheme: light;
+}
+
+.draftar-figure-box:empty { display: none; }
+
+.draftar-figure-rest {
+  display: grid;
+  place-items: center;
+}
+
+.draftar-figure-controls,
+.draftar-figure-error {
+  font: 13px/1.4 system-ui, sans-serif;
+  text-align: start;
+}
+
+.draftar-figure-controls {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.draftar-figure-error { color: var(--problem); white-space: pre-wrap; }
+
+.draftar-figure-bar,
+.draftar-figure-param {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+}
+
+.draftar-figure-controls input {
+  flex: 1;
+  min-width: 60px;
+  accent-color: var(--accent);
+}
+
+.draftar-figure-controls output { min-width: 6ch; text-align: end; }
+
+.draftar-figure-controls .clickable-icon {
+  display: grid;
+  padding: 5px;
+  border: 0;
+  border-radius: 4px;
+  color: inherit;
+  background: none;
+}
+
+.draftar-figure-controls .clickable-icon:hover { background: var(--desk); }
+.draftar-figure-controls .is-active { color: var(--accent); }
+
+.draftar-figure-controls svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lp-nobreak { white-space: nowrap; }
+
+@media print {
+  .draftar-figure-controls { display: none; }
+  body, .lp-text { background: none; }
+}
