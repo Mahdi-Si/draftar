@@ -2,6 +2,12 @@
 
 Draftar turns an Obsidian note into a typeset journal paper. You write plain Markdown, and the plugin numbers your sections, equations, figures, tables, and theorems. Figures can move, and one command gives you a PDF or a page for the web browser.
 
+![A note in the editor on the left, and its typeset page on the right. Both show the same figure of a plucked string.](docs/images/editor-and-pages.png)
+
+![A plucked string moves in a live figure. The slider for the decay rate goes up and down, and the wave gets smaller and larger.](docs/images/live-figure.gif)
+
+The pictures show the [example paper](docs/example/damped-waves.md). To try it, copy it into your vault together with [refs.bib](docs/example/refs.bib).
+
 Your note stays a normal Markdown file. If you turn the plugin off, nothing is lost.
 
 You need Obsidian 1.16 or later on a computer. The plugin does not work on phones and tablets.
@@ -109,6 +115,10 @@ When you open a note with figures from somebody else, each figure shows a **Run*
 Run the command **Open pages** to see the real pages beside your text. They follow your edits. Click something on a page, and the editor goes to that place. The command **Show current line in pages** does the opposite.
 
 If the pages have a problem, such as a formula that is too wide for its column or a link that leads nowhere, a list above the pages names it. The PDF export shows the same list.
+
+This is the first page of the example paper as a PDF, with the template `twocolumn`:
+
+![The first page of a paper in two columns, with an abstract, equations, a figure, a table, and a theorem.](docs/images/two-columns.png)
 
 ## Export
 
