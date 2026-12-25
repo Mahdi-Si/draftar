@@ -2,9 +2,9 @@
 
 Draftar turns an Obsidian note into a typeset journal paper. You write plain Markdown, and the plugin numbers your sections, equations, figures, tables, and theorems. Figures can move, and one command gives you a PDF or a page for the web browser.
 
-![A note in the editor on the left, and its typeset page on the right. Both show the same figure of a plucked string.](docs/images/editor-and-pages.png)
-
 ![A plucked string moves in a live figure. The slider for the decay rate goes up and down, and the wave gets smaller and larger.](docs/images/live-figure.gif)
+
+![A note in the editor on the left, and its typeset page on the right. Both show the same figure of a plucked string.](docs/images/editor-and-pages.png)
 
 In a dark theme, the paper in the editor and in Reading view is dark too. This is Reading view, in one column:
 
@@ -14,7 +14,7 @@ In a dark theme, the paper in the editor and in Reading view is dark too. This i
 | --- | --- |
 | ![Numbered equations, a theorem, and its proof in a dark theme.](docs/images/dark-equations.png) | ![A theorem, a table, and the list of references in a dark theme.](docs/images/dark-table.png) |
 
-The pictures show the [example paper](docs/example/damped-waves.md). To try it, copy it into your vault together with [refs.bib](docs/example/refs.bib).
+The pictures show the [example paper](docs/example/damped-waves.md). To try it, download it and [refs.bib](docs/example/refs.bib) into your vault, and click **Run** on the figure.
 
 Your note stays a normal Markdown file. If you turn the plugin off, nothing is lost.
 
@@ -29,7 +29,7 @@ The plugin is not in Obsidian's plugin directory yet. Until then, install it by 
 3. Open the hidden folder `.obsidian` in it, and then the folder `plugins`. Create `plugins` if it is not there.
 4. Create a folder with the name `draftar`, and put the three files in it.
 5. Start Obsidian again, and open **Settings → Community plugins**.
-6. Turn on community plugins if they are off, and then turn on **Draftar**.
+6. If you see the button **Exit Restricted mode**, click it. Then turn on **Draftar** in the list of installed plugins.
 
 If you have the source code and Node, `npm ci` and `npm run build` make `main.js`.
 
