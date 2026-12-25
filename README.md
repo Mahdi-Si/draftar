@@ -6,6 +6,14 @@ Draftar turns an Obsidian note into a typeset journal paper. You write plain Mar
 
 ![A plucked string moves in a live figure. The slider for the decay rate goes up and down, and the wave gets smaller and larger.](docs/images/live-figure.gif)
 
+In a dark theme, the paper in the editor and in Reading view is dark too. This is Reading view, in one column:
+
+![The start of the paper in a dark theme, with its title, its abstract, and the live figure.](docs/images/dark-top.png)
+
+| Equations and a theorem | A table and the references |
+| --- | --- |
+| ![Numbered equations, a theorem, and its proof in a dark theme.](docs/images/dark-equations.png) | ![A theorem, a table, and the list of references in a dark theme.](docs/images/dark-table.png) |
+
 The pictures show the [example paper](docs/example/damped-waves.md). To try it, copy it into your vault together with [refs.bib](docs/example/refs.bib).
 
 Your note stays a normal Markdown file. If you turn the plugin off, nothing is lost.
