@@ -16,7 +16,7 @@ You need Obsidian 1.16 or later on a computer. The plugin does not work on phone
 
 The plugin is not in Obsidian's plugin directory yet. Until then, install it by hand:
 
-1. Get the three files `main.js`, `manifest.json`, and `styles.css` of the plugin.
+1. Get the three files `main.js`, `manifest.json`, and `styles.css` of the [latest release](https://github.com/Mahdi-Si/draftar/releases/latest).
 2. Open the folder of your vault on your computer.
 3. Open the hidden folder `.obsidian` in it, and then the folder `plugins`. Create `plugins` if it is not there.
 4. Create a folder with the name `draftar`, and put the three files in it.
