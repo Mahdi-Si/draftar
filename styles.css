@@ -179,6 +179,11 @@
   visibility: hidden;
 }
 
+/* A hidden line keeps its line number, which would lie on the number of the next line. */
+.draftar .is-live-preview .cm-lineNumbers .cm-gutterElement {
+  overflow: hidden;
+}
+
 /* Figures and captions */
 .draftar .lp-caption {
   display: block;

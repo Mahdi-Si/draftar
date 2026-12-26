@@ -380,6 +380,26 @@ describe('sheet', () => {
     expect(Math.max(...shifts)).toBeLessThan(0.1);
   });
 
+  it('shows no line number for a hidden line', async () => {
+    const setNumbers = (shown: boolean) =>
+      browser.executeObsidian(({ app }, shown) => (app.vault as unknown as { setConfig(key: string, value: boolean): void }).setConfig('showLineNumber', shown), shown);
+    await setNumbers(true);
+    try {
+      await obsidianPage.write('numbers.md', NUMBERS_NOTE);
+      await openAsSheet('numbers.md');
+      const read = () =>
+        browser.executeObsidian(({ app, obsidian }) => {
+          const { contentEl } = app.workspace.getActiveViewOfType(obsidian.MarkdownView)!;
+          const flat = contentEl.findAll('.cm-lineNumbers .cm-gutterElement').filter((el) => el.offsetHeight === 0 && getComputedStyle(el).visibility !== 'hidden');
+          return { hidden: flat.length, drawn: flat.filter((el) => getComputedStyle(el).overflowY === 'visible').map((el) => el.textContent) };
+        });
+      await browser.waitUntil(async () => (await read()).hidden > 0);
+      expect((await read()).drawn).toEqual([]);
+    } finally {
+      await setNumbers(false);
+    }
+  });
+
   it('shows the raw line of a block ID only under the cursor', async () => {
     await obsidianPage.write('numbers.md', NUMBERS_NOTE);
     await openAsSheet('numbers.md');
