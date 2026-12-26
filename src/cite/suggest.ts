@@ -11,7 +11,7 @@ import {
   type Plugin,
   type TFile,
 } from 'obsidian';
-import { readPaper } from '../index/book';
+import { openText, readPaper } from '../index/book';
 import { scanPaper } from '../index/scan';
 import { isPaper } from '../paper';
 import { plainText, type Entry } from './bibliography';
@@ -28,7 +28,7 @@ const authors = ({ fields }: Entry) =>
     .replace(/, others$/, ' et al.');
 
 /** Removes accents, so that `Novak` finds `Novák`. */
-const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '');
+export const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '');
 
 class CitationSuggest extends EditorSuggest<Entry> {
   onTrigger(cursor: EditorPosition, editor: Editor, file: TFile | null): EditorSuggestTriggerInfo | null {
@@ -43,7 +43,9 @@ class CitationSuggest extends EditorSuggest<Entry> {
   }
 
   async getSuggestions({ file, query, editor }: EditorSuggestContext): Promise<Entry[]> {
-    const entries = await loadBibliography(this.app, readPaper(this.app, file, editor.getValue()), file.path);
+    // The small editor in a table cell does not hold the properties of the note.
+    const text = openText(this.app, file.path) ?? editor.getValue();
+    const entries = await loadBibliography(this.app, readPaper(this.app, file, text), file.path);
     // A complete key needs no help. Without this check the list would open again after each choice.
     if (!entries || entries.has(query)) return [];
     const search = prepareSimpleSearch(fold(query));

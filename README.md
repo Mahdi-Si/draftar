@@ -43,7 +43,40 @@ To run a command, press `Ctrl+P`, or `Cmd+P` on a Mac, and type its name.
 4. Write your text below the abstract. A line that starts with `##` is a section.
 5. Click the book at the top right to see the final look in Reading view. Click the same button again to go on writing.
 
-The new note holds an equation and a link to it, so you can see how numbers work:
+You can turn any note into a paper. Add the property `paper` with the value `article`, `twocolumn`, or `lecture`.
+
+### Run a command from your text
+
+Obsidian can also offer the commands in a list when you type `/`. Its core plugin for this is off at first:
+
+1. Open **Settings → Core plugins**.
+2. Turn on **Slash commands**.
+
+Now type `/` and one word in the text, such as `/equation`, and press `Enter`. The `/` must stand at the start of a line or after a space. A space closes the list, so do not type `/insert equation`.
+
+| Type | Command |
+| --- | --- |
+| `/equation` | **Insert equation** |
+| `/figure` | **Insert figure**, with **Insert live figure** below it |
+| `/numtable` | **Insert numbered table**. `/table` finds it too, but below Obsidian's own **Insert table**. |
+| `/theorem` | **Insert theorem** |
+| `/citation` | **Insert citation** |
+| `/reference` | **Insert reference** |
+
+Without **Slash commands**, `Ctrl+P` or `Cmd+P` offers the same commands. Both ways offer them only while you edit a paper note.
+
+### Add an equation and refer to it
+
+1. Click an empty line.
+2. Type `/equation`, and press `Enter`.
+3. Write the formula, such as `E = m c^2`. The cursor is already at the right place.
+4. Click in a sentence, after a space.
+5. Type `/reference`, and press `Enter`.
+6. Type the number or a part of the formula, and choose the equation.
+
+When the cursor leaves the link, it shows the number, such as "Eq. (2)". The number stays right when you add another equation above.
+
+You can also write both by hand, as in the example of the new paper:
 
 ```markdown
 $$
@@ -55,16 +88,18 @@ $$
 The best line has the smallest error, which [[#^eq-error]] defines.
 ```
 
-The line `^eq-error` is a label. The link `[[#^eq-error]]` shows as "Eq. (1)", and its number stays right when you add another equation above.
+The line `^eq-error` is a label, and `[[#^eq-error]]` is a link to it. An equation has a number only if its label starts with `eq-`. The editor hides a label while the cursor is elsewhere.
 
-You can turn any note into a paper. Add the property `paper` with the value `article`, `twocolumn`, or `lecture`.
+### Add a figure, a table, a theorem, and a citation
 
-### Add a picture, a table, and a citation
+The commands for figures, tables, and theorems add a complete block with its label. In a paragraph, the block goes below the paragraph. Go on with your text below the label of a figure or a table, and keep an empty line under the label.
 
-- **Picture.** Put the picture in your vault, and type `![Your caption](photo.png)` on a line of its own, with an empty line above and below it. Write a name with spaces as `<my photo.png>`.
-- **Table.** Type `Table: Your caption` and press `Enter`. Run Obsidian's command **Insert table**, and type in the cells. `Tab` goes to the next cell, and the down arrow leaves the last row.
-- **Theorem.** Type `> [!theorem] Name`, press `Enter`, and write the text. Obsidian adds the `>` to each new line. Press `Enter` twice to leave the theorem. To change it later, click it twice, as you did with the abstract.
-- **Citation.** Put a `.bib` file, for example from Zotero, next to the note. Click the title, press **Add property**, and add `bibliography` with the name of the file. Then type `[@` in the text and choose an entry. To cite a second one, go on with `; @`. The list of references appears at the end of the paper.
+- **Figure.** Put the picture in your vault. Run **Insert figure**, choose the picture from the list, and type the caption. The newest pictures come first. By hand, type `![Your caption](photo.png)` on a line of its own, with an empty line above and below it. Write a name with spaces as `<my photo.png>`.
+- **Table.** Run **Insert numbered table**, type the numbers of rows and columns, and press `Enter`. `Tab` goes from one number to the other. Then type the caption, and click a cell to fill it. In the table, `Tab` goes to the next cell, and the down arrow leaves the last row. Obsidian's own **Insert table** adds no caption and no label. For such a table, write `Table: Your caption` above it, with an empty line between them.
+- **Theorem.** Run **Insert theorem**, and choose a theorem, lemma, proposition, corollary, definition, example, remark, or proof. Then write its text. Press `Enter` twice to leave it. A name is optional, and stands in the first line between the type and the label, such as `> [!lemma] Decay ^thm-decay`. A proof has no label. By hand, type `> [!theorem] Name`, press `Enter`, and write the text. Obsidian adds the `>` to each new line. To change it later, click it twice, as you did with the abstract.
+- **Citation.** Put a `.bib` file, for example from Zotero, next to the note. Click the title, press **Add property**, and add `bibliography` with the name of the file. Then run **Insert citation** in a sentence, or type `[@`, and choose an entry. To cite a second one, go on with `; @`. The list of references appears at the end of the paper.
+
+Inside a callout, such as a proof, **Insert equation** keeps the equation in the callout. The other blocks go below the callout.
 
 A citation shows `[?]` when its entry is missing, or when Obsidian cannot read the `.bib` file. The warning then names the file.
 
@@ -72,7 +107,19 @@ Obsidian aligns the columns of a table in your file when the cursor goes into it
 
 ### Refer to them
 
-Put a label below the block, with an empty line above and below it. A link to the label shows the number:
+**Insert reference** lists the sections, equations, figures, tables, and theorems of the paper. Search for a number, a caption, or a part of the content, and choose one.
+
+An equation without a label shows "no number yet" in the list. So does a figure or a table that has neither a caption nor a label. Choose it, and the command gives it a label and a number.
+
+Labels are automatic. The first equation below the heading "Methods" gets `^eq-methods`, and other labels come from a caption, a title, or the name of a picture. To choose your own label:
+
+1. Put the cursor in the equation, figure, table, theorem, or heading.
+2. Run **Change label** with `Ctrl+P` or `Cmd+P`.
+3. Type another label, such as `energy`, and confirm it. For an equation, the dialog makes `^eq-energy` of it.
+
+The links in the same note change too, and they still show the number. Links in other notes do not change. The dialog names these notes, so that you can correct them.
+
+By hand, put a label below the block, with an empty line above and below it:
 
 ```markdown
 ![A string at rest](photo.png)
@@ -102,7 +149,7 @@ Figures and tables can move on the pages, as in LaTeX. With one column, they sta
 ## Add a figure that moves
 
 1. Put the cursor where you want the figure.
-2. Run the command **Insert live figure**, and choose one of the four examples.
+2. Run the command **Insert live figure**, or type `/live`, and choose one of the four examples.
 3. The figure starts to move. Stop it with the button below it, or drag the slider for the time.
 4. Drag the sliders below the figure to change its values.
 5. Stop at the picture that you want on paper, and press **Use as still**.
@@ -206,7 +253,9 @@ chapters:
 
 The numbers and the references go on from one chapter to the next. An export of the main note holds all chapters.
 
-A link can go to a block in another chapter, such as `[[Methods#^eq-decay]]`. Type `[[Methods#^eq-decay` and press `Enter` in place of the brackets, because Obsidian closes this link itself.
+**Insert reference** also lists the blocks of the other chapters that have a label. It never changes another note. If a block is not in the list, open its chapter and give it a label with **Change label**.
+
+You can also write such a link by hand, for example `[[Methods#^eq-decay]]`. Type `[[Methods#^eq-decay` and press `Enter` in place of the brackets, because Obsidian closes this link itself.
 
 The title of each chapter has a link to its main note below it. If the link names a note that you do not know, somebody else's note lists your chapter, and gives it its own look and numbers. If two notes list the same chapter, neither of them changes it, and the chapter names both. A paper can have 200 chapters.
 

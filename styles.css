@@ -564,6 +564,13 @@
   font-weight: var(--lp-label-weight);
 }
 
+/* A formula or a theorem can be long, and each row has one line for it. */
+.draftar-chooser .suggestion-note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .draftar-export {
   display: grid;
   gap: var(--size-4-2);

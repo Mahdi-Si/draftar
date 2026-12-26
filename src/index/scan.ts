@@ -122,7 +122,7 @@ export const IMAGE_FILE = /\.(?:avif|bmp|gif|jpe?g|png|svg|webp)(?:[?#].*)?$/i;
 const WIKI_IMAGE = /^!\[\[([^\]|]+)(?:\|((?:(?!\]\]).)*))?\]\]$/;
 const MARKDOWN_IMAGE = /^!\[((?:(?!\]\().)*)\]\((<[^>]+>|[^\s[]+)(?:\s+"[^"]*")?\)$/;
 
-const THEOREMS = new Set(['theorem', 'lemma', 'proposition', 'corollary', 'definition', 'example', 'remark']);
+export const THEOREMS = new Set(['theorem', 'lemma', 'proposition', 'corollary', 'definition', 'example', 'remark']);
 /** Kinds that the index keeps when they are inside another block. */
 const NESTED = new Set<Block['kind']>(['equation', 'figure', 'table', 'caption', 'theorem', 'callout', 'footnote']);
 
@@ -363,9 +363,9 @@ function parse(lines: Line[], depth = 0): Node[] {
       let next = i + 2;
       while (text(next).includes('|')) next++;
       const table = add(next, 'table', {}, { prose: lines.slice(i, next) });
-      if (above?.block.kind === 'paragraph' && above.prose![0]!.text.startsWith('Table:')) {
+      if (above?.block.kind === 'paragraph' && above.prose?.[0]!.text.startsWith('Table:')) {
         above.block.kind = 'caption';
-        table.caption = above.prose!.map((part) => part.text.trim()).join(' ').slice('Table:'.length).trim();
+        table.caption = above.prose.map((part) => part.text.trim()).join(' ').slice('Table:'.length).trim();
       }
     } else if (SETEXT.test(text(i + 1))) {
       add(i + 2, 'heading', { ...readTitle(line.text, line.n), level: text(i + 1).startsWith('=') ? 1 : 2 }, { prose: [line] });

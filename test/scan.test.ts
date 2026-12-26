@@ -464,3 +464,8 @@ void test('scans a 10,000-word note in under 3 ms', (t) => {
   t.diagnostic(`${words} words: first ${first.toFixed(2)} ms, median ${median.toFixed(2)} ms, p95 ${times[95]!.toFixed(2)} ms`);
   assert.ok(median < 3, `The median was ${median.toFixed(2)} ms`);
 });
+
+void test('reads a table below a label that has no block', () => {
+  const { blocks } = scanPaper('^tbl-old\n\n| a |\n| - |');
+  assert.deepEqual(blocks.map(({ kind, id }) => [kind, id]), [['paragraph', 'tbl-old'], ['table', undefined]]);
+});

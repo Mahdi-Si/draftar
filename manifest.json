@@ -1,7 +1,7 @@
 {
   "id": "draftar",
   "name": "Draftar",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "minAppVersion": "1.16.0",
   "description": "Makes a Markdown note look and behave like a typeset journal paper.",
   "author": "Mahdi-Si",

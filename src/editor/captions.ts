@@ -75,7 +75,7 @@ function clickedLetter(el: Element, caption: string | undefined, { clientX, clie
 }
 
 /** Obsidian shows an image as one unit, and its text only through its own keys: one selects the image, and one its caption. */
-function revealImage(view: EditorView, at: number): void {
+export function revealImage(view: EditorView, at: number): void {
   let start = -1;
   for (const read of view.state.facet(EditorView.atomicRanges)) {
     read(view).between(at, at, (from, to) => {
