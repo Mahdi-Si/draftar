@@ -6,6 +6,8 @@ import { labelLink, linkedNote, readBook, type BookPart } from '../index/book';
 import type { PaperNote } from '../index/note';
 import { CITATION, CODE_SPAN, COMMENT_SPAN, FOOTNOTE_CALL, FOOTNOTE_TEXT, IMAGE_FILE, MATH_SPAN, REFERENCE, type Block } from '../index/scan';
 import { unreadable } from '../reading/decorate';
+import { expandMacros, type Macros } from '../math/macros';
+import { exportMacros } from '../math/settings';
 import { nameBlocks } from './latex';
 import { fileName } from './safe';
 
@@ -104,6 +106,7 @@ interface Token {
 /** Reads a note, and all its parts after it, into plain data. */
 export async function readSource(app: App, text: string, file: TFile): Promise<PaperSource> {
   const parts = await readBook(app, file, text);
+  const macros = exportMacros(parts.map((part) => part.text));
   const { note } = parts[0]!;
   await loadBibliography(app, note, file.path);
   const main = note.book?.parts[0]!.file;
@@ -120,7 +123,7 @@ export async function readSource(app: App, text: string, file: TFile): Promise<P
   if (main && main !== file) {
     source.problems.add(`This is a part of “${main.basename}”. The export holds only this part, and its numbers start at 1. Export “${main.basename}” to get the whole paper.`);
   }
-  for (const part of parts) await readPart(app, part, parts, source);
+  for (const part of parts) await readPart(app, part, parts, source, macros);
   return source;
 }
 
@@ -128,7 +131,7 @@ export async function readSource(app: App, text: string, file: TFile): Promise<P
  * Adds one note to `source`. Obsidian's own renderer parses the Markdown, so the export cannot
  * disagree with the note. Parts whose source its HTML loses, such as formulas, go in as markers.
  */
-async function readPart(app: App, { file, text, note }: BookPart, exported: BookPart[], source: PaperSource): Promise<void> {
+async function readPart(app: App, { file, text, note }: BookPart, exported: BookPart[], source: PaperSource, macros: Macros): Promise<void> {
   const { content, pictures, targets, problems } = source;
   const { index } = note;
   for (const { path } of index.references) {
@@ -216,7 +219,7 @@ async function readPart(app: App, { file, text, note }: BookPart, exported: Book
       const display = groups['math'].startsWith('$$');
       const code = groups['math'].slice(display ? 2 : 1, display ? -2 : -1);
       // A table writes `|` as `\|`, also in a formula.
-      const tex = (isCell ? code.replaceAll('\\|', '|') : strip(code, before)).trim();
+      const tex = expandMacros((isCell ? code.replaceAll('\\|', '|') : strip(code, before)).trim(), macros);
       const block = display ? index.blocks.find(({ kind, start, end }) => kind === 'equation' && start <= line && line <= end) : undefined;
       return tex ? [{ kind: 'math', tex, display, ...(block && { block }) }] : [];
     }

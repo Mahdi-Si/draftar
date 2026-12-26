@@ -18,6 +18,8 @@ const SPACES: Record<string, string> = {
 };
 const SIZES: Record<string, string> = { big: '1.2em', Big: '1.8em', bigg: '2.4em', Bigg: '3em' };
 const DELIMITERS: Record<string, string> = { lbrace: '\\{', rbrace: '\\}', '{': '\\{', '}': '\\}', '|': '‖', lbrack: '\\[', rbrack: '\\]', vert: '\\|', lvert: '\\|', rvert: '\\|' };
+/** The kinds of characters, which give the space around them. */
+const CLASSES: Record<string, string> = { mathopen: 'opening', mathclose: 'closing', mathrel: 'relation', mathbin: 'binary', mathord: 'normal' };
 /** Environments of rows and cells, with the delimiters of a matrix. */
 const MATRICES: Record<string, string> = {
   matrix: '#none', smallmatrix: '#none', array: '#none', pmatrix: '"("', bmatrix: '"["', Bmatrix: '"{"', vmatrix: '"|"', Vmatrix: '"‖"',
@@ -142,6 +144,7 @@ export function translateMath(tex: string): string {
       }
       return `${FUNCTIONS[name]}(${value})`;
     }
+    if (Object.hasOwn(CLASSES, name)) return `class("${CLASSES[name]}", ${argument()})`;
     if (Object.hasOwn(DELIMITERS, name)) return DELIMITERS[name];
     if (/^[%&#_$]$/.test(name)) return `\\${name}`;
     const size = /^(big|Big|bigg|Bigg)[lrm]?$/.exec(name)?.[1];

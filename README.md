@@ -90,6 +90,25 @@ The best line has the smallest error, which [[#^eq-error]] defines.
 
 The line `^eq-error` is a label, and `[[#^eq-error]]` is a link to it. An equation has a number only if its label starts with `eq-`. The editor hides a label while the cursor is elsewhere.
 
+### Write math
+
+Write a formula in a sentence between single dollar signs, such as `$\ell$`. Put no space next to the signs, because Obsidian then shows the text as it is. A formula between `$$` gets a line of its own.
+
+Obsidian knows most math commands of LaTeX. Draftar adds these, in all your notes:
+
+| Command | Meaning |
+| --- | --- |
+| `\bm{x}`, `\emph{a}` | Bold and italic |
+| `\abs{x}`, `\norm{x}` | Absolute value and norm, whose bars grow with the content |
+| `\dv{f}{x}`, `\pdv[2]{f}{x}` | Derivatives. Always write both parts, as in `\dv{}{x}`. |
+| `\argmax`, `\argmin` | Operators with the variable below them |
+| `\nicefrac{1}{2}`, `\sfrac{1}{2}` | A small fraction with a slash |
+| `\llbracket`, `\rrbracket` | Double brackets |
+| `\independent` | The sign for independent variables |
+| `\qty{3}{m/s}`, `\SI{3}{m/s}`, `\unit{m}`, `\si{m}` | Units, written as letters and not as `\metre` |
+
+To add your own commands, open **Settings → Draftar**, and write one definition on each line, such as `\newcommand{\R}{\mathbb{R}}`. You can use `\newcommand`, `\renewcommand`, `\def`, and `\DeclareMathOperator`. The exports replace all these commands with what they mean, so the files work without your settings.
+
 ### Add a figure, a table, a theorem, and a citation
 
 The commands for figures, tables, and theorems add a complete block with its label. In a paragraph, the block goes below the paragraph. Go on with your text below the label of a figure or a table, and keep an empty line under the label.
@@ -284,6 +303,7 @@ The title of each chapter has a link to its main note below it. If the link name
 
 - The plugin works only on a computer, not on a phone.
 - When a paper is open, formulas in your other notes look a little lighter too, because the window has one set of math fonts.
+- LaTeX packages that draw, such as TikZ, do not work in formulas. The same is true for `algorithm`.
 - The text in the editor is not justified, because the words would move while you type. Reading view and the pages are justified.
 - Four figures move at the same time. The others show a still picture.
 - Hyphens at the ends of lines work in English, Spanish, French, Italian, and Portuguese.

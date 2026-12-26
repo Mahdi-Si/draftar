@@ -16,6 +16,7 @@ import { registerHtmlExport } from './export/html';
 import { registerPdfExport } from './export/pdf';
 import { registerSourceExport } from './export/source';
 import { registerSheet } from './editor/sheet';
+import { registerMath } from './math/settings';
 import { registerPagesView } from './pages/view';
 import { registerBooks } from './index/book';
 import { registerPaperClass } from './paper';
@@ -27,6 +28,7 @@ export default class DraftarPlugin extends Plugin {
   figures!: FigureHost;
 
   onload(): void {
+    registerMath(this);
     registerBooks(this);
     // The first cleanup runs last, and it renders the open notes again without the other surfaces.
     registerPaperClass(this);

@@ -196,13 +196,16 @@ function decorateCallout(el: HTMLElement, block: Block, { note }: Paper): void {
   if (kind === 'theorem' || callout === 'proof') {
     if (!el.hasClass('lp-theorem')) {
       el.addClass('lp-theorem');
+      // Obsidian takes a label off the end of the title, but leaves the space before it.
+      const last = inner.lastChild;
+      if (last?.nodeType === Node.TEXT_NODE) last.textContent = last.textContent!.trimEnd();
       // Without a title, Obsidian shows the name of the callout, which the label replaces.
       const name = title ? [' ', createSpan({ cls: 'lp-name' })] : [];
       (name[1] as HTMLElement | undefined)?.append(...Array.from(inner.childNodes));
       inner.replaceChildren(createSpan({ cls: 'lp-label' }), ...name);
       if (callout === 'proof') {
-        const last = content?.lastElementChild;
-        const end = last?.matches('p') ? (last as HTMLElement) : (content ?? inner);
+        const paragraph = content?.lastElementChild;
+        const end = paragraph?.matches('p') ? (paragraph as HTMLElement) : (content ?? inner);
         end.createSpan({ cls: 'lp-qed', attr: { role: 'img', 'aria-label': 'End of proof' } });
       }
     }
